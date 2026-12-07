@@ -256,3 +256,5 @@ See [CHANGELOG.md](CHANGELOG.md) for what changed in each release, and [follow @
 Sellbird is licensed under the [GNU Affero General Public License v3.0](LICENSE). Harvey releases up to 0.3.x were released under MIT, and that code keeps its MIT notice in [NOTICE](NOTICE).
 
 TrulyInbox links in this project are affiliate links: the maintainer may earn a commission, at no extra cost to you.
+#   S e l l b i r d - A a k a r s h  
+ 
