@@ -67,3 +67,6 @@ data-files = {"share/sellbird" = ["sellbird.yaml", ".env.example"], "share/sellb
 # are vendored so a local tool renders correctly with the network off.
 [tool.setuptools.package-data]
 sellbird = ["web/*", "web/fonts/*"]
+
+[tool.vercel]
+entrypoint = "sellbird.dashboard:app"
