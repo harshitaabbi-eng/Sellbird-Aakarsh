@@ -10,6 +10,7 @@ upgrade cleanly in place.
 """
 
 import json
+import re
 import uuid
 from collections.abc import Awaitable, Callable
 from contextlib import asynccontextmanager
@@ -753,9 +754,40 @@ class StateManager:
 
             for target, script in enumerate(MIGRATIONS, start=1):
                 if version < target:
-                    await db.executescript(script)
+                    await db.executescript(await self._migration_script(db, script))
                     await db.execute(f"PRAGMA user_version = {target}")
                     await db.commit()
+
+    @staticmethod
+    async def _migration_script(db: aiosqlite.Connection, script: str) -> str:
+        """Skip ALTER TABLE ADD COLUMN lines for columns already in the schema.
+
+        Some installs adopt a newer base schema before migration 4, so the
+        migration runner must not turn an idempotent DDL script into a duplicate
+        column error.
+        """
+        alter_re = re.compile(
+            r"^\s*ALTER\s+TABLE\s+([A-Za-z_][A-Za-z0-9_]*)"
+            r"\s+ADD\s+COLUMN\s+([A-Za-z_][A-Za-z0-9_]*)",
+            re.IGNORECASE,
+        )
+        column_cache: dict[str, set[str]] = {}
+        result = []
+        for line in script.splitlines():
+            match = alter_re.match(line)
+            if not match:
+                result.append(line)
+                continue
+            table, column = match.group(1), match.group(2)
+            table_key = table.lower()
+            if table_key not in column_cache:
+                async with db.execute(f"PRAGMA table_info({table})") as cursor:
+                    column_cache[table_key] = {
+                        row[1].lower() for row in await cursor.fetchall()
+                    }
+            if column.lower() not in column_cache[table_key]:
+                result.append(line)
+        return "\n".join(result)
 
     # ── Companies ──
 
