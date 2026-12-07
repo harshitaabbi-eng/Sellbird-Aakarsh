@@ -664,7 +664,7 @@ function showTab(id, opts) {
   // The tab's title follows the page (a stat page sets its own once it loads).
   const pageHead = document.querySelector('#' + id + ' .section-head h1');
   const pageName = pageHead ? pageHead.textContent.trim() : '';
-  document.title = id === 'today' || !pageName ? 'Sellbird' : pageName + ' · Sellbird';
+  document.title = id === 'today' || !pageName ? 'Revora' : pageName + ' · Revora';
   if (!opts.fromHash) {
     const frag = '#' + (id === 'person' && _personId ? 'person/' + encodeURIComponent(_personId)
                         : id === 'stat' ? 'stat/' + _statKey : id);
@@ -5641,7 +5641,7 @@ async function loadStat() {
     : pctReads(before, pct) ? (pct > 0 ? '+' : '') + pct + '%' : (pct > 0 ? 'Up from ' : pct < 0 ? 'Down from ' : 'Same as ') + num(before);
   setAnswer('stat', toneBadge(tone, badgeText),
     num(d.total) + ' ' + (d.total === 1 ? page.unit[0] : page.unit[1]) + ' in ' + rangeWords(days) + '.', page.title);
-  document.title = page.title + ' · Sellbird';
+  document.title = page.title + ' · Revora';
   const items = d.items || [];
   el.innerHTML = '<div class="secs one"><section class="sec"><h2>' + escHtml(page.title) + ' over time</h2>' +
     '<div class="statbar"><div class="hero"><b>' + num(d.total) + '</b>' + changeHtml(d.total, before, days) + '</div>' +

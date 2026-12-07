@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="140 100 500 560" fill="none" role="img" aria-label="Revora">
+  <defs>
+    <linearGradient id="revora-blue" x1="165" y1="400" x2="610" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17618D"/>
+      <stop offset="1" stop-color="#4BB6DF"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#revora-blue)" stroke-width="42" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M203 267 297 354C318 373 326 382 326 401"/>
+    <path d="M482 165 382 274C356 302 365 319 392 330C427 344 448 365 455 397"/>
+    <path d="M575 294 459 398"/>
+    <path d="m219 548 103-109"/>
+    <path d="m435 445 101 103c14 14 12 28 0 41l-26 27"/>
+  </g>
+  <circle cx="203" cy="267" r="39" fill="url(#revora-blue)"/>
+  <circle cx="482" cy="165" r="39" fill="url(#revora-blue)"/>
+  <circle cx="575" cy="294" r="38" fill="url(#revora-blue)"/>
+  <circle cx="219" cy="548" r="37" fill="url(#revora-blue)"/>
+  <circle cx="382" cy="401" r="68" stroke="url(#revora-blue)" stroke-width="28"/>
+</svg>

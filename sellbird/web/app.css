@@ -196,14 +196,15 @@ svg.icon { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: no
   min-width: 0;
 }
 .brandbtn {
-  display: inline-flex; align-items: center; min-height: 44px; flex: none;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; flex: none;
   color: var(--fg); text-decoration: none; border-radius: 8px;
 }
-/* The real signature file, drawn as a mask so it takes the text colour. */
 .logo {
-  display: block; height: 22px; aspect-ratio: 136.161 / 32; background: currentColor;
-  -webkit-mask: url('/static/sellbird-signature.svg') center / contain no-repeat;
-          mask: url('/static/sellbird-signature.svg') center / contain no-repeat;
+  display: block; height: 28px; aspect-ratio: 1; flex: none;
+  background: url('/static/revora-mark.svg') center / contain no-repeat;
+}
+.brand-name {
+  font-size: 1rem; font-weight: 650; letter-spacing: -0.035em;
 }
 .engine {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; min-width: 0;
